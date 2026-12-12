@@ -49,22 +49,22 @@ public class myFrame extends JFrame{
     }
 
     public void setTime() {
-        while(true) {
-            time = timeFormat.format(Calendar.getInstance().getTime());
-            timeLabel.setText(time);
+        updateLabels();
+        // Tick on the Swing event thread so the window stays responsive.
+        javax.swing.Timer timer = new javax.swing.Timer(1000, e -> updateLabels());
+        timer.start();
+    }
 
-            day = dayFormat.format(Calendar.getInstance().getTime());
-            dayLabel.setText(day);
+    private void updateLabels() {
+        Date now = Calendar.getInstance().getTime();
 
-            date = dateFormat.format(Calendar.getInstance().getTime());
-            dateLabel.setText(date);
+        time = timeFormat.format(now);
+        timeLabel.setText(time);
 
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
-            }
-        }
+        day = dayFormat.format(now);
+        dayLabel.setText(day);
+
+        date = dateFormat.format(now);
+        dateLabel.setText(date);
     }
 }
